@@ -45,7 +45,7 @@ const CATEGORY_IMAGE_URLS: Record<string, string[]> = {
         "https://images.unsplash.com/photo-1621600411688-4be93cd68504?auto=format&fit=crop&w=800&q=80", // Wallet/ID vibe
     ],
     keys: [
-        "https://images.unsplash.com/photo-1582139329536-e7284ffe3b70?auto=format&fit=crop&w=800&q=80", // Keys
+        "https://plus.unsplash.com/premium_photo-1681487704787-1d79d9f7ed0f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", // Keys
     ],
     bags: [
         "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80", // Backpack

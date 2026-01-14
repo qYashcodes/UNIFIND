@@ -32,6 +32,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             setUser(user);
+            // Sync session cookie for middleware
+            if (user) {
+                document.cookie = "session=true; path=/; max-age=36000; SameSite=Lax";
+            } else {
+                document.cookie = "session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+            }
             setLoading(false);
         });
 
@@ -40,14 +46,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const login = async (data: LoginData) => {
         await signInWithEmailAndPassword(auth, data.email, data.password);
+        document.cookie = "session=true; path=/; max-age=36000; SameSite=Lax";
     };
 
     const register = async (data: RegisterData) => {
         await createUserWithEmailAndPassword(auth, data.email, data.password);
+        document.cookie = "session=true; path=/; max-age=36000; SameSite=Lax";
     };
 
     const logout = async () => {
         await signOut(auth);
+        document.cookie = "session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
     };
 
     return (
