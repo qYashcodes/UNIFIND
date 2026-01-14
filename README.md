@@ -1,39 +1,52 @@
-# Unifind
-Campus Lost & Found Platform
+# UniFind  
+### Secure, Campus-Exclusive Lost & Found
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+![Status](https://img.shields.io/badge/status-MVP-brightgreen)
+![Auth](https://img.shields.io/badge/auth-College%20Gmail-blue)
+![Platform](https://img.shields.io/badge/platform-Web-lightgrey)
+![Hackathon](https://img.shields.io/badge/built%20for-Hackathon-orange)
+![License](https://img.shields.io/badge/license-Educational-yellow)
 
-## Getting Started
+<p align="center">
+  <img src="screenshots/login.png" width="30%" />
+  <img src="screenshots/report-item.png" width="30%" />
+  <img src="screenshots/search.png" width="30%" />
+</p>
 
-First, run the development server:
+UniFind is a **university-only Lost & Found web platform** that helps students report, discover, and recover lost items securely.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+It replaces notice boards and WhatsApp groups with a **verified, campus-exclusive system** accessible only via official college email IDs.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Why UniFind
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Students lose essential items daily  
+- Current recovery methods are chaotic and unreliable  
+- No secure, centralized campus platform exists  
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+UniFind solves this with identity-verified access and structured listings.
 
-## Learn More
+## Key Features
 
-To learn more about Next.js, take a look at the following resources:
+- 🔐 College Gmail authentication (verified students only)
+- 📌 Report lost & found items with details and images
+- 🔍 Search and browse campus-wide listings
+- 🏫 Campus-exclusive access (no outsiders, no spam)
+- 🧠 AI-ready architecture (Gemini Nano planned)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Layer | Technology |
+|-----|-----------|
+| Frontend | HTML, CSS, JavaScript / React |
+| Backend | Firebase Firestore |
+| Auth | Firebase Auth (Google) |
+| Storage | Firebase Storage |
+| AI (Planned) | Gemini Nano |
+| Deployment | Firebase Hosting / Vercel |
 
-## Deploy on Vercel
+## Status
+🚧 MVP — Hackathon Ready
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Team
+Team UniFind
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
