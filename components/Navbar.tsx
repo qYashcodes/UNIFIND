@@ -26,31 +26,27 @@ export function Navbar() {
     const markAsRead = notificationContext?.markAsRead || (async () => { });
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
-            <div className="container flex h-16 items-center justify-between">
+        <header className="sticky top-0 z-50 w-full px-4 py-4 md:px-8 pointer-events-none">
+            <div className="container mx-auto max-w-7xl glass h-16 rounded-2xl flex items-center justify-between px-6 pointer-events-auto">
                 {/* Logo Section */}
-                <div className="flex items-center gap-6">
-                    <Link href="/" className="flex items-center space-x-2">
-                        <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center text-white font-bold">
-                            LF
-                        </div>
-                        <span className="hidden font-bold sm:inline-block text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-violet-700">
-                            Campus L&F
+                <div className="flex items-center gap-10">
+                    <Link href="/" className="flex items-center space-x-2 group">
+                        <span className="font-bold text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-emerald-400 group-hover:scale-105 transition-transform duration-300">
+                            Unifind
                         </span>
                     </Link>
 
-                    <nav className="flex items-center space-x-4 text-sm font-medium hidden md:flex">
-                        <Link href="/feed" className="transition-colors hover:text-primary text-foreground/70 hover:bg-secondary/50 px-3 py-2 rounded-md">
-                            Browse Feed
+                    <nav className="flex items-center space-x-8 text-sm font-medium hidden md:flex">
+                        <Link href="/feed" className="transition-all hover:text-sky-400 text-foreground/70">
+                            Browse
                         </Link>
                         {user && (
-                            <Link href="/claims" className="transition-colors hover:text-primary text-foreground/70 hover:bg-secondary/50 px-3 py-2 rounded-md">
-                                My Claims
+                            <Link href="/claims" className="transition-all hover:text-sky-400 text-foreground/70">
+                                Claims
                             </Link>
                         )}
-                        {/* Admin Link for Demo - Only show if admin */}
                         {user?.email === "admin@bpitindia.edu.in" && (
-                            <Link href="/admin" className="transition-colors text-red-600 hover:bg-red-50 px-3 py-2 rounded-md">
+                            <Link href="/admin" className="transition-all text-rose-400 hover:text-rose-300">
                                 Admin
                             </Link>
                         )}
@@ -58,53 +54,50 @@ export function Navbar() {
                 </div>
 
                 {/* Actions Section */}
-                <div className="flex items-center gap-3">
-                    <Button asChild variant="default" size="sm" className="hidden sm:flex bg-gradient-to-r from-blue-600 to-violet-600 hover:opacity-90 transition-opacity border-0 shadow-md">
+                <div className="flex items-center gap-5">
+                    <Button asChild variant="ghost" className="hidden sm:flex h-10 px-5 rounded-xl border border-white/5 hover:bg-white/5 text-sky-400 transition-all">
                         <Link href={user ? "/post/new" : "/login?redirect=/post/new"}>
                             <PlusCircle className="mr-2 h-4 w-4" />
-                            Report Item
+                            Post Item
                         </Link>
                     </Button>
 
                     {user ? (
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-3">
                             {/* Notifications */}
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="relative hover:bg-secondary/50 rounded-full h-10 w-10">
+                                    <Button variant="ghost" size="icon" className="relative h-10 w-10 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/5">
                                         <Bell className="h-5 w-5 text-foreground/70" />
                                         {unreadCount > 0 && (
-                                            <Badge className="absolute top-1 right-1 h-4 w-4 rounded-full p-0 flex items-center justify-center bg-red-600 border-2 border-background text-[10px]">
-                                                {unreadCount}
-                                            </Badge>
+                                            <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-sky-500 shadow-[0_0_8px_rgba(14,165,233,0.5)]" />
                                         )}
                                     </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="w-[320px] p-0 shadow-xl border-border/60">
-                                    <div className="p-4 border-b bg-muted/30">
+                                <DropdownMenuContent align="end" className="w-[320px] p-0 glass border-white/10 mt-2">
+                                    <div className="p-4 border-b border-white/5">
                                         <h4 className="font-semibold text-sm">Notifications</h4>
                                     </div>
-                                    <div className="max-h-[300px] overflow-y-auto">
+                                    <div className="max-h-[300px] overflow-y-auto custom-scrollbar">
                                         {notifications.length === 0 ? (
-                                            <div className="p-8 text-center text-sm text-muted-foreground flex flex-col items-center">
-                                                <Bell className="h-8 w-8 mb-2 opacity-20" />
+                                            <div className="p-8 text-center text-sm text-muted-foreground">
                                                 No new notifications
                                             </div>
                                         ) : (
                                             notifications.map((notification) => (
                                                 <DropdownMenuItem
                                                     key={notification.id}
-                                                    className={`flex flex-col items-start gap-1 p-3 cursor-pointer border-b last:border-0 ${!notification.read ? "bg-blue-50/50" : ""}`}
+                                                    className={`flex flex-col items-start gap-1 p-4 cursor-pointer border-b border-white/5 last:border-0 hover:bg-white/5 ${!notification.read ? "bg-white/[0.02]" : ""}`}
                                                     onClick={() => {
                                                         if (!notification.read) markAsRead(notification.id);
                                                     }}
                                                 >
                                                     <div className="flex w-full justify-between items-start">
-                                                        <span className="font-semibold text-sm text-foreground/90">{notification.title}</span>
-                                                        {!notification.read && <span className="h-2 w-2 rounded-full bg-blue-600 mt-1 shadow-sm" />}
+                                                        <span className="font-medium text-sm">{notification.title}</span>
+                                                        {!notification.read && <span className="h-2 w-2 rounded-full bg-sky-500 mt-1" />}
                                                     </div>
                                                     <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">{notification.message}</p>
-                                                    <span className="text-[10px] text-muted-foreground/70 pt-1 font-medium">
+                                                    <span className="text-[10px] text-muted-foreground/50 pt-1">
                                                         {notification.createdAt ? formatDistanceToNow(notification.createdAt.toDate(), { addSuffix: true }) : ""}
                                                     </span>
                                                 </DropdownMenuItem>
@@ -117,29 +110,29 @@ export function Navbar() {
                             {/* User Menu */}
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" className="relative h-10 w-10 rounded-full ring-2 ring-primary/20 hover:ring-primary/40 transition-all p-0 overflow-hidden">
-                                        <Avatar className="h-full w-full">
-                                            <AvatarFallback className="bg-gradient-to-br from-slate-100 to-slate-300 text-slate-700 font-bold">
+                                    <Button variant="ghost" className="relative h-10 w-10 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/5">
+                                        <Avatar className="h-8 w-8 rounded-lg border border-white/10">
+                                            <AvatarFallback className="bg-gradient-to-br from-sky-500 to-emerald-500 text-xs text-white font-bold">
                                                 {user.email?.charAt(0).toUpperCase()}
                                             </AvatarFallback>
                                         </Avatar>
                                     </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="w-56 shadow-xl border-border/60">
-                                    <DropdownMenuLabel className="font-normal">
+                                <DropdownMenuContent align="end" className="w-56 glass border-white/10 mt-2">
+                                    <DropdownMenuLabel className="font-normal p-3">
                                         <div className="flex flex-col space-y-1">
-                                            <p className="text-sm font-medium leading-none">User Account</p>
-                                            <p className="text-xs leading-none text-muted-foreground truncate">
+                                            <p className="text-sm font-semibold text-foreground">My Account</p>
+                                            <p className="text-xs text-muted-foreground truncate">
                                                 {user.email}
                                             </p>
                                         </div>
                                     </DropdownMenuLabel>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuItem asChild>
-                                        <Link href="/claims" className="cursor-pointer">My Claims</Link>
+                                    <DropdownMenuSeparator className="bg-white/5" />
+                                    <DropdownMenuItem asChild className="hover:bg-white/5 cursor-pointer m-1 rounded-lg">
+                                        <Link href="/claims">My Claims</Link>
                                     </DropdownMenuItem>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuItem onClick={logout} className="text-red-600 focus:text-red-600 cursor-pointer">
+                                    <DropdownMenuSeparator className="bg-white/5" />
+                                    <DropdownMenuItem onClick={logout} className="text-rose-400 focus:text-rose-400 hover:bg-white/5 cursor-pointer m-1 rounded-lg">
                                         <LogOut className="mr-2 h-4 w-4" />
                                         Logout
                                     </DropdownMenuItem>
@@ -147,12 +140,12 @@ export function Navbar() {
                             </DropdownMenu>
                         </div>
                     ) : (
-                        <div className="flex items-center gap-2">
-                            <Button asChild variant="ghost" size="sm" className="hidden sm:flex hover:bg-secondary/50">
-                                <Link href="/login">Login</Link>
+                        <div className="flex items-center gap-3">
+                            <Button asChild variant="ghost" size="sm" className="hidden sm:flex text-foreground/70 hover:text-foreground hover:bg-white/5">
+                                <Link href="/login">Log in</Link>
                             </Button>
-                            <Button asChild size="sm" className="bg-primary hover:bg-primary/90 shadow-md">
-                                <Link href="/register">Join Now</Link>
+                            <Button asChild size="sm" className="bg-sky-500 hover:bg-sky-400 text-white font-semibold rounded-xl px-5 transition-all glow-primary">
+                                <Link href="/register">Join</Link>
                             </Button>
                         </div>
                     )}

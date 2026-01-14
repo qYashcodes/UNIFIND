@@ -9,7 +9,7 @@ import { Navbar } from "@/components/Navbar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Campus Lost & Found",
+  title: "Unifind",
   description: "Connect with your campus community to find lost items.",
 };
 

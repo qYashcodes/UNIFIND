@@ -2,89 +2,57 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Search, PlusCircle, ShieldCheck, MapPin, Users, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { collection, getCountFromServer, getFirestore } from "firebase/firestore";
-import { app } from "@/lib/firebase/config";
-import { Leaderboard } from "@/components/landing/Leaderboard";
+import { ArrowRight, PlusCircle, Search, ShieldCheck, MapPin, Sparkles } from "lucide-react";
 
 export default function Home() {
-  const [stats, setStats] = useState({ posts: 0, users: 0, resolved: 0 });
-
-  useEffect(() => {
-    async function fetchStats() {
-      try {
-        const db = getFirestore(app);
-        const postsSnap = await getCountFromServer(collection(db, "posts"));
-        // Estimate users/resolved for MVP demo
-        setStats({
-          posts: postsSnap.data().count,
-          users: 50 + Math.floor(Math.random() * 10),
-          resolved: 12
-        });
-      } catch (e) {
-        console.error("Stats fetch error", e);
-      }
-    }
-    fetchStats();
-  }, []);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  };
-
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
-      <section className="relative pt-20 pb-32 overflow-hidden">
-        {/* Background Gradients */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-blue-400/20 rounded-full blur-3xl -z-10" />
-        <div className="absolute bottom-0 right-0 w-[800px] h-[600px] bg-violet-400/20 rounded-full blur-3xl -z-10" />
+    <div className="flex flex-col min-h-screen relative">
+      {/* Background Mesh Gradients */}
+      <div className="absolute top-0 left-1/4 -z-10 w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-[120px] animate-pulse" />
+      <div className="absolute bottom-1/4 right-1/4 -z-10 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[100px]" />
 
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center text-center space-y-8">
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+        <div className="container px-4 md:px-6 relative z-10">
+          <div className="flex flex-col items-center text-center space-y-12">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="space-y-4 max-w-3xl"
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="space-y-6 max-w-4xl"
             >
-              <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary backdrop-blur-sm">
-                <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse"></span>
-                BPIT's Official Lost & Found
+              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass border-white/10 text-sky-400 text-xs font-medium tracking-wide mb-4">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Premium Campus Experience</span>
               </div>
-              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-blue-700 via-indigo-700 to-violet-700 pb-2">
-                Reuniting Campus <br className="hidden sm:inline" />With Belongings.
+
+              <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-[1.1] bg-clip-text text-transparent bg-gradient-to-b from-white to-white/50">
+                Unifind — Find it.<br />Report it. Recover it.
               </h1>
-              <p className="mx-auto max-w-[700px] text-gray-600 md:text-xl dark:text-gray-300 leading-relaxed">
-                Lost your ID card at the Canteen? Found a lab coat in Block A?
-                <span className="font-semibold text-foreground"> Campus L&F</span> is the quickest way to report and reclaim items within the college.
+
+              <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl leading-relaxed font-light">
+                The modern standard for lost and found at university.
+                Experience a premium, secure, and intuitive way to reconnect with your belongings.
               </p>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.4 }}
-              className="flex flex-col sm:flex-row gap-4 w-full max-w-sm sm:max-w-md"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+              className="flex flex-col sm:flex-row gap-5 w-full max-w-md sm:max-w-none justify-center"
             >
-              <Button asChild size="lg" className="h-12 text-base font-semibold shadow-lg shadow-blue-500/20 bg-gradient-to-r from-blue-600 to-violet-600 hover:opacity-90 border-0 transition-transform hover:-translate-y-0.5">
+              <Button asChild size="lg" className="h-14 px-10 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-lg glow-primary transition-all hover:scale-105 active:scale-95">
                 <Link href="/post/new">
                   <PlusCircle className="mr-2 h-5 w-5" />
-                  Report Lost Item
+                  Post Item
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="h-12 text-base font-semibold border-2 hover:bg-secondary/50 transition-transform hover:-translate-y-0.5">
+              <Button asChild size="lg" variant="outline" className="h-14 px-10 rounded-2xl glass border-white/10 hover:bg-white/5 text-white font-semibold text-lg hover:scale-105 active:scale-95 transition-all">
                 <Link href="/feed">
                   <Search className="mr-2 h-5 w-5" />
-                  Browse Found Items
+                  Browse Items
                 </Link>
               </Button>
             </motion.div>
@@ -92,86 +60,66 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Main Content Grid */}
-      <section className="container px-4 md:px-6 py-12">
-        <div className="grid gap-8 lg:grid-cols-3">
-          {/* Left: How It Works */}
+      {/* Features Grid */}
+      <section className="container px-4 md:px-6 py-24 border-t border-white/5">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-3">
+            <motion.div
+              whileHover={{ y: -10 }}
+              className="glass-card p-8 rounded-3xl space-y-4"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-sky-500/10 flex items-center justify-center text-sky-400">
+                <Search className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-xl">Smart Search</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                Advanced filtering and AI-powered matching to help you find your items in seconds.
+              </p>
+            </motion.div>
+
+            <motion.div
+              whileHover={{ y: -10 }}
+              className="glass-card p-8 rounded-3xl space-y-4"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-xl">Verified Security</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                Multi-step verification process ensures items always return to their rightful owners.
+              </p>
+            </motion.div>
+
+            <motion.div
+              whileHover={{ y: -10 }}
+              className="glass-card p-8 rounded-3xl space-y-4"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-xl">Campus Sync</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                Seamless integration with campus maps and student hubs for convenient meetups.
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Testimonial / Social Proof */}
           <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="lg:col-span-2 space-y-8"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            className="mt-32 pt-16 border-t border-white/5 flex flex-col items-center"
           >
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-bold tracking-tight">How It Works</h2>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-3">
-              <motion.div variants={itemVariants} className="group relative overflow-hidden rounded-2xl border bg-white/50 p-6 hover:shadow-md transition-all">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 group-hover:scale-110 transition-transform">
-                  <Search className="h-6 w-6" />
-                </div>
-                <h3 className="mb-2 font-bold">1. Search & Filter</h3>
-                <p className="text-sm text-muted-foreground">Browse the feed by category (Electronics, IDs, Books) or location.</p>
-              </motion.div>
-
-              <motion.div variants={itemVariants} className="group relative overflow-hidden rounded-2xl border bg-white/50 p-6 hover:shadow-md transition-all">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-violet-600 group-hover:scale-110 transition-transform">
-                  <ShieldCheck className="h-6 w-6" />
-                </div>
-                <h3 className="mb-2 font-bold">2. Claim with Proof</h3>
-                <p className="text-sm text-muted-foreground">Found your item? Click "Claim" and describe unique details to prove ownership.</p>
-              </motion.div>
-
-              <motion.div variants={itemVariants} className="group relative overflow-hidden rounded-2xl border bg-white/50 p-6 hover:shadow-md transition-all">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-green-100 text-green-600 group-hover:scale-110 transition-transform">
-                  <CheckCircle2 className="h-6 w-6" />
-                </div>
-                <h3 className="mb-2 font-bold">3. Reclaim</h3>
-                <p className="text-sm text-muted-foreground">Once approved by the finder, meet up at a safe campus spot to get your item back.</p>
-              </motion.div>
-            </div>
-
-            {/* Testimonial */}
-            <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-8 text-white shadow-xl">
-              <div className="flex flex-col gap-4">
-                <p className="text-lg italic text-slate-200">
-                  "I left my Engineering Graphics geometry box in the library during exams. Within 2 hours, someone posted it here and I got it back. Saved my semester!"
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-blue-500 flex items-center justify-center font-bold">A</div>
-                  <div>
-                    <p className="font-semibold">Ankit Verma</p>
-                    <p className="text-xs text-slate-400">CSE Department</p>
-                  </div>
-                </div>
+            <div className="max-w-3xl text-center space-y-6">
+              <p className="text-2xl md:text-3xl font-light italic text-foreground/80 leading-snug">
+                "The most intuitive lost and found system I've ever used. The interface is stunning and it actually works."
+              </p>
+              <div className="flex items-center justify-center space-x-3">
+                <div className="h-px w-8 bg-white/20" />
+                <span className="text-sm font-bold tracking-widest uppercase text-sky-400">Engineering Council Student</span>
+                <div className="h-px w-8 bg-white/20" />
               </div>
             </div>
-          </motion.div>
-
-          {/* Right: Leaderboard & Stats */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="space-y-6"
-          >
-            {/* Live Stats */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-xl border bg-white/50 p-4 text-center">
-                <div className="text-3xl font-bold text-blue-600">{stats.posts}</div>
-                <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Active Items</div>
-              </div>
-              <div className="rounded-xl border bg-white/50 p-4 text-center">
-                <div className="text-3xl font-bold text-green-600">{stats.resolved}+</div>
-                <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Returned</div>
-              </div>
-            </div>
-
-            {/* Leaderboard Component */}
-            <Leaderboard />
           </motion.div>
         </div>
       </section>
